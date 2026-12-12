@@ -2,8 +2,8 @@
 # Conditional build:
 %bcond_with	tests		# build with tests
 %define		kdeappsver	26.08.3
-%define		kframever	6.13.0
-%define		qtver		6.8
+%define		kframever	6.3.0
+%define		qtver		6.7.0
 %define		kaname		markdownpart
 Summary:	Markdown Viewer KPart
 Name:		ka6-%{kaname}
@@ -15,14 +15,15 @@ Source0:	https://download.kde.org/stable/release-service/%{kdeappsver}/src/%{kan
 # Source0-md5:	bab454549d8d083f30c6e27f7cbe509a
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Core-devel >= %{qtver}
-BuildRequires:	Qt6Gui-devel
-BuildRequires:	Qt6Svg-devel
 BuildRequires:	Qt6Widgets-devel
+BuildRequires:	cmake >= 3.16
 BuildRequires:	gettext-tools
 BuildRequires:	kf6-extra-cmake-modules >= %{kframever}
+BuildRequires:	kf6-ki18n-devel >= %{kframever}
+BuildRequires:	kf6-kparts-devel >= %{kframever}
 BuildRequires:	ninja
 BuildRequires:	qt6-build >= %{qtver}
-BuildRequires:	rpmbuild(macros) >= 1.164
+BuildRequires:	rpmbuild(macros) >= 1.736
 BuildRequires:	shared-mime-info
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
